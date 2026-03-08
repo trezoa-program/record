@@ -1,0 +1,66 @@
+{
+    "name": "@trezoa/tpl-record",
+    "description": "Record Program JS API",
+    "version": "0.1.0",
+    "repository": "https://github.com/trezoa-program/record",
+    "license": "Apache-2.0",
+    "type": "module",
+    "sideEffects": false,
+    "engines": {
+        "node": ">=16"
+    },
+    "files": [
+        "lib",
+        "src",
+        "LICENSE",
+        "README.md"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "main": "./lib/cjs/index.js",
+    "module": "./lib/esm/index.js",
+    "types": "./lib/types/index.d.ts",
+    "exports": {
+        "types": "./lib/types/index.d.ts",
+        "require": "./lib/cjs/index.js",
+        "import": "./lib/esm/index.js"
+    },
+    "scripts": {
+        "prepublishOnly": "pnpm build",
+        "build": "tsc --build --verbose tsconfig.all.json",
+        "postbuild": "shx echo '{ \"type\": \"commonjs\" }' > lib/cjs/package.json",
+        "lint": "eslint --max-warnings 0 .",
+        "lint:fix": "eslint --fix .",
+        "format": "prettier --check src test",
+        "format:fix": "prettier --write src test",
+        "test": "mocha test/* && pnpm test:exports",
+        "test:exports": "node ./test/exports/module.mjs && node ./test/exports/commonjs.cjs"
+    },
+    "peerDependencies": {
+        "@trezoa/web3.js": "^1.95.5"
+    },
+    "dependencies": {
+        "@trezoa/codecs-numbers": "^6.1.0"
+    },
+    "devDependencies": {
+        "@trezoa/prettier-config-trezoa": "0.0.6",
+        "@eslint/js": "^10.0.1",
+        "@types/chai": "^5.0.1",
+        "@types/node": "^25.3.5",
+        "@types/mocha": "^10.0.10",
+        "chai": "^6.2.2",
+        "eslint": "^8.57.1",
+        "eslint-config-prettier": "^10.0.1",
+        "eslint-plugin-prettier": "^5.5.5",
+        "eslint-plugin-require-extensions": "^0.1.1",
+        "mocha": "^11.0.1",
+        "prettier": "^3.8.1",
+        "shx": "^0.4.0",
+        "typescript": "^5.7.2",
+        "start-server-and-test": "^2.1.5",
+        "ts-node": "^10.9.2",
+        "typescript-eslint": "^8.56.1"
+    },
+    "prettier": "@trezoa/prettier-config-trezoa"
+}
